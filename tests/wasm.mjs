@@ -24,3 +24,11 @@ test('actual module imports historical prices and rejects corrupt data',()=>{
   assert.match(call('market_history',{symbol:'../../private',range:'1mo'}).error,/symbol/);
   assert.match(call('unknown',{}).error,/no tool/);
 });
+
+test('full-year daily imports fit the budget and reject a 367th row',()=>{
+ const rows=Array.from({length:367},(_,i)=>`${new Date(Date.UTC(2024,0,1)+i*86400000).toISOString().slice(0,10)},10,12,9,11,11,100`);
+ const header='Date,Open,High,Low,Close,Adj Close,Volume\n';
+ const args={symbol:'TEST',currency:'USD',csv:header+rows.slice(0,366).join('\n')};
+ assert.equal(JSON.parse(call('import_yahoo_csv',args).text).bars.length,366);
+ assert.match(call('import_yahoo_csv',{...args,csv:header+rows.join('\n')}).error,/366/);
+});
