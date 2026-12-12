@@ -6,7 +6,7 @@ A separate, read-only Sovra plugin for checking market-data availability and val
 
 ## Use in Sovra
 
-Add `Sovra-AI/sovra-yahoo-finance-plugin` from **Plugins**, review its code permission and turn it on. Open **Skills → Read saved market prices** or use `/read-market-data`. Supply a CSV you have permission to use, its symbol and its currency. Historical data remains labelled historical; the plugin cannot infer a symbol or currency from Yahoo's CSV columns.
+Add `Sovra-AI/sovra-yahoo-finance-plugin` from **Plugins**, review its code permission and turn it on. Open **Skills → Read saved market prices** and choose **Try in chat** to insert the installed shortcut. Supply a CSV you have permission to use, its symbol and its currency. Historical data remains labelled historical; the plugin cannot infer a symbol or currency from Yahoo's CSV columns.
 
 An interactive workspace can call the provider tools through Sovra's dependency bridge. The workspace must separately offer any file picker or paste control; this provider does not read local files itself. Paired phones use the same approved host tools.
 
