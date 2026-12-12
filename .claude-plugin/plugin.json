@@ -1,0 +1,6 @@
+{
+  "name": "sovra-yahoo-finance-plugin",
+  "version": "1.0.0",
+  "description": "Read market-data availability and check historical Yahoo Finance CSV data you provide. Automatic Yahoo prices require authorized provider access.",
+  "repository": "https://github.com/Sovra-AI/sovra-yahoo-finance-plugin"
+}

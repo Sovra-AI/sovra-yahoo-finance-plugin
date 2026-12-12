@@ -1,0 +1,77 @@
+{
+  "description": "Read-only market data with explicit source and availability.",
+  "network": [],
+  "tools": [
+    {
+      "name": "provider_status",
+      "title": "Check market-data availability",
+      "description": "Check whether Yahoo Finance prices can be retrieved. Never treat unavailable as live or sample data.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "market_history",
+      "title": "Read price history",
+      "description": "Request daily prices for one symbol. Returns unavailable until an authorized Yahoo feed is integrated.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[A-Z0-9^][A-Z0-9.^=-]*$"
+          },
+          "range": {
+            "type": "string",
+            "enum": [
+              "1mo",
+              "3mo",
+              "6mo",
+              "1y"
+            ]
+          }
+        },
+        "required": [
+          "symbol",
+          "range"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "import_yahoo_csv",
+      "title": "Check saved price history",
+      "description": "Validate historical Yahoo-format CSV the person supplies, without contacting Yahoo. Imported data is historical, never live.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20,
+            "pattern": "^[A-Z0-9^][A-Z0-9.^=-]*$"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "csv": {
+            "type": "string",
+            "maxLength": 131072
+          }
+        },
+        "required": [
+          "symbol",
+          "currency",
+          "csv"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
